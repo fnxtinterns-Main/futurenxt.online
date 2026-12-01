@@ -111,6 +111,7 @@ include 'includes/header.php';
                 </div>
 
                 <form action="action" method="POST" class="space-y-4">
+                    <input type="text" name="website" style="display:none !important;" tabindex="-1" autocomplete="off">
                     <input type="hidden" name="form_type" value="contact">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

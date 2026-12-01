@@ -109,6 +109,7 @@ include 'includes/header.php';
                     </div>
 
                     <form action="action" method="POST" class="space-y-4">
+                        <input type="text" name="website" style="display:none !important;" tabindex="-1" autocomplete="off">
                         <input type="hidden" name="form_type" value="affiliate">
 
                         <div>
