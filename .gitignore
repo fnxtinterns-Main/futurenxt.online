@@ -6,7 +6,8 @@
 FNXT/
 futurenxt.online/
 
-# Logs and Runtime Generated Data
+# Logs, Env, and Runtime Generated Data
+.env
 *.log
 submissions.log
 

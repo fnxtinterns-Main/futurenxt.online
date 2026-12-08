@@ -5,7 +5,9 @@
  * Logs submissions in tabular format and sends email notifications.
  */
 
-define('NOTIFY_EMAIL', 'india.futurenxt@gmail.com');
+$env_path = __DIR__ . '/.env';
+$env = file_exists($env_path) ? (@parse_ini_file($env_path) ?: []) : [];
+define('GOOGLE_SCRIPT_URL', $env['GOOGLE_SCRIPT_URL'] ?? '');
 define('LOG_FILE', __DIR__ . '/submissions.log');
 
 /**
@@ -44,15 +46,24 @@ function log_submission($type, $name, $email, $phone, $city, $track, $message = 
 }
 
 /**
- * Send notification email to NOTIFY_EMAIL.
+ * Send submission data to Google Apps Script Web App (logs to Google Sheet + emails india.futurenxt@gmail.com).
  */
-function send_notification($subject, $body, $reply_to = '') {
-    $headers = "From: FutureNxt Website <noreply@futurenxt.online>\r\n";
-    if ($reply_to !== '' && filter_var($reply_to, FILTER_VALIDATE_EMAIL)) {
-        $headers .= "Reply-To: " . $reply_to . "\r\n";
+function send_to_google_sheet($payload) {
+    if (GOOGLE_SCRIPT_URL === '' || !function_exists('curl_init')) {
+        return false;
     }
-    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    @mail(NOTIFY_EMAIL, $subject, $body, $headers);
+    $ch = curl_init(GOOGLE_SCRIPT_URL);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode($payload),
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT        => 8,
+    ]);
+    $response = @curl_exec($ch);
+    curl_close($ch);
+    return $response !== false;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -75,15 +86,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         log_submission('AFFILIATE', $name, $email, $mobile, $city, $category);
 
-        $subject = "New Affiliate Registration: $name ($category)";
-        $body = "New Affiliate Registration received on FutureNxt:\n\n"
-              . "Name:         $name\n"
-              . "Phone Number: $mobile\n"
-              . "Email:        $email\n"
-              . "City:         $city\n"
-              . "Track:        $category\n"
-              . "Submitted At: " . date('Y-m-d H:i:s') . "\n";
-        send_notification($subject, $body, $email);
+        send_to_google_sheet([
+            'type'  => 'AFFILIATE',
+            'name'  => $name,
+            'email' => $email,
+            'phone' => $mobile,
+            'city'  => $city,
+            'track' => $category,
+        ]);
 
         header("Location: affiliates?status=success");
         exit;
@@ -97,14 +107,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         log_submission('CONTACT', $name, $email, $contact, '-', '-', $message);
 
-        $subject = "New Contact Inquiry: $name";
-        $body = "New Contact Inquiry received on FutureNxt:\n\n"
-              . "Name:            $name\n"
-              . "Email:           $email\n"
-              . "Phone / Subject: $contact\n"
-              . "Message:\n$message\n\n"
-              . "Submitted At:    " . date('Y-m-d H:i:s') . "\n";
-        send_notification($subject, $body, $email);
+        send_to_google_sheet([
+            'type'    => 'CONTACT',
+            'name'    => $name,
+            'email'   => $email,
+            'phone'   => $contact,
+            'message' => $message,
+        ]);
 
         header("Location: contact?status=sent");
         exit;
