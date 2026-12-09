@@ -14,7 +14,7 @@ if (!isset($current_page)) {
     <?php
     // Auto-detect base path so clean URLs work on built-in PHP server, Apache, and subfolders
     $script_dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
-    if (in_array(basename($script_dir), ['about', 'ventures', 'affiliates', 'map', 'contact'])) {
+    if (in_array(basename($script_dir), ['about', 'ventures', 'affiliates', 'affiliate-partner', 'map', 'contact'])) {
         $script_dir = str_replace('\\', '/', dirname($script_dir));
     }
     $base_href = rtrim($script_dir, '/') . '/';

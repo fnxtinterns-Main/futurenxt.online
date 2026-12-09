@@ -50,7 +50,7 @@ function log_submission($type, $name, $email, $phone, $city, $track, $message = 
  */
 function send_to_google_sheet($payload) {
     if (GOOGLE_SCRIPT_URL === '' || !function_exists('curl_init')) {
-        return false;
+        return ['status' => 'error', 'message' => 'Google Sheets endpoint is not configured on the server.'];
     }
     $ch = curl_init(GOOGLE_SCRIPT_URL);
     curl_setopt_array($ch, [
@@ -59,11 +59,21 @@ function send_to_google_sheet($payload) {
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_TIMEOUT        => 8,
+        CURLOPT_TIMEOUT        => 12,
     ]);
     $response = @curl_exec($ch);
+    $curl_err = curl_error($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
-    return $response !== false;
+
+    if ($response === false || $http_code >= 400) {
+        return ['status' => 'error', 'message' => 'Unable to reach Google Sheets (' . ($curl_err ?: "HTTP $http_code") . ').'];
+    }
+    $decoded = json_decode($response, true);
+    if (is_array($decoded) && isset($decoded['status'])) {
+        return $decoded;
+    }
+    return ['status' => 'error', 'message' => 'Unexpected response from Google Sheets. Please check Apps Script deployment permissions.'];
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -73,7 +83,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Honeypot anti-spam check: bots fill hidden 'website' field
     if (!empty($_POST['website'])) {
+        if ($form_type === 'affiliate_partner') {
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'success', 'ref_no' => 'FNXT-AP-BLOCKED']);
+            exit;
+        }
         header("Location: " . ($is_affiliate ? "affiliates?status=success" : ($is_contact ? "contact?status=sent" : "./")));
+        exit;
+    }
+
+    if ($form_type === 'affiliate_partner') {
+        header('Content-Type: application/json');
+        $clean = function($key, $default = '') {
+            return isset($_POST[$key]) ? strip_tags(trim((string)$_POST[$key])) : $default;
+        };
+
+        $name     = $clean('name');
+        $mobile   = $clean('mobile');
+        $whatsapp = $clean('whatsapp');
+        $email    = isset($_POST['email']) ? filter_var(trim((string)$_POST['email']), FILTER_SANITIZE_EMAIL) : '';
+        $age      = $clean('age_group');
+        $state    = $clean('state');
+        $district = $clean('district');
+        $block    = $clean('block');
+        $panchayat= $clean('panchayat');
+        $village  = $clean('village');
+        $pincode  = $clean('pincode');
+        $level    = $clean('partnership_level');
+        $prof     = $clean('profession');
+        $verticals= $clean('verticals');
+        $network  = $clean('existing_network');
+        $exp      = $clean('experience');
+        $why      = $clean('why_join');
+        $message  = $clean('message');
+        $meetType = $clean('meeting_type');
+        $meetDate = $clean('meeting_date');
+        $consent  = !empty($_POST['consent']) ? 'Yes' : '';
+
+        if ($name === '' || $mobile === '' || $state === '' || $district === '' || $block === '' || $consent === '') {
+            http_response_code(400);
+            echo json_encode(['status' => 'error', 'message' => 'Please fill in all required fields and accept the consent checkbox.']);
+            exit;
+        }
+
+        $ref_no = 'FNXT-AP-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
+
+        log_submission('AFF_PARTNER', $name, $email ?: '-', $mobile, "$district, $state", $level, "Ref: $ref_no | Block: $block");
+
+        $gs_res = send_to_google_sheet([
+            'type'              => 'AFFILIATE_PARTNER',
+            'ref_no'            => $ref_no,
+            'name'              => $name,
+            'mobile'            => $mobile,
+            'whatsapp'          => $whatsapp,
+            'email'             => $email,
+            'age_group'         => $age,
+            'state'             => $state,
+            'district'          => $district,
+            'block'             => $block,
+            'panchayat'         => $panchayat,
+            'village'           => $village,
+            'pincode'           => $pincode,
+            'partnership_level' => $level,
+            'profession'        => $prof,
+            'verticals'         => $verticals,
+            'existing_network'  => $network,
+            'experience'        => $exp,
+            'why_join'          => $why,
+            'message'           => $message,
+            'meeting_type'      => $meetType,
+            'meeting_date'      => $meetDate,
+            'consent'           => $consent,
+        ]);
+
+        if (($gs_res['status'] ?? '') === 'success') {
+            echo json_encode(['status' => 'success', 'ref_no' => $ref_no]);
+        } else {
+            http_response_code(502);
+            echo json_encode(['status' => 'error', 'message' => $gs_res['message'] ?? 'Submission failed. Please try again.']);
+        }
         exit;
     }
 
