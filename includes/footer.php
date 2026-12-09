@@ -133,6 +133,8 @@
                     <a href="affiliates" class="hover:text-champagne transition-colors">Community Registration</a>
                     <span>•</span>
                     <a href="map" class="hover:text-champagne transition-colors">National Network</a>
+                    <span>•</span>
+                    <a href="terms" class="hover:text-champagne transition-colors">Terms</a>
                 </div>
             </div>
         </div>

@@ -1,4 +1,23 @@
 <?php
+header('Link: <https://futurenxt.online/llms.txt>; rel="llms-txt", <https://futurenxt.online/>; rel="alternate"; type="text/markdown"');
+if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'text/markdown') !== false) {
+    header('Content-Type: text/markdown; charset=utf-8');
+    echo "# FutureNxt — Your Success Partner in the Phygital World\n\n"
+       . "Unleashing the transformative power of the Phygital Economy for financial inclusion and sustainable grassroots livelihoods across India, aligned with UNSDG 2030.\n\n"
+       . "- **Principal HQ**: 505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand – 834001\n"
+       . "- **Phone**: +91 9801506511\n"
+       . "- **Email**: india.futurenxt@gmail.com\n\n"
+       . "## Key Pages\n"
+       . "- [About Us](https://futurenxt.online/about)\n"
+       . "- [Ventures](https://futurenxt.online/ventures)\n"
+       . "- [Affiliates](https://futurenxt.online/affiliates)\n"
+       . "- [Affiliate & Area Partner Programme](https://futurenxt.online/affiliate-partner)\n"
+       . "- [Presence Map](https://futurenxt.online/map)\n"
+       . "- [Contact](https://futurenxt.online/contact)\n"
+       . "- [Terms & Conditions](https://futurenxt.online/terms)\n";
+    exit;
+}
+
 $page_title = "FutureNxt | Your Success Partner in the Phygital World";
 $current_page = "home";
 include 'includes/header.php';

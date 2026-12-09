@@ -14,15 +14,90 @@ if (!isset($current_page)) {
     <?php
     // Auto-detect base path so clean URLs work on built-in PHP server, Apache, and subfolders
     $script_dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
-    if (in_array(basename($script_dir), ['about', 'ventures', 'affiliates', 'affiliate-partner', 'map', 'contact'])) {
+    if (in_array(basename($script_dir), ['about', 'ventures', 'affiliates', 'affiliate-partner', 'map', 'contact', 'terms'])) {
         $script_dir = str_replace('\\', '/', dirname($script_dir));
     }
     $base_href = rtrim($script_dir, '/') . '/';
     if ($base_href === '//') { $base_href = '/'; }
     ?>
     <base href="<?php echo htmlspecialchars($base_href); ?>">
+    <?php
+    $meta_desc = $meta_description ?? "FutureNxt empowers India's phygital economy across education, healthcare, financial inclusion, e-commerce, real estate, and climate action.";
+    $req_path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    $canonical_url = 'https://futurenxt.online' . ($req_path === '/index.php' ? '/' : $req_path);
+    ?>
     <title><?php echo htmlspecialchars($page_title); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($meta_desc); ?>">
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>">
     <link rel="shortcut icon" type="image/jpeg" href="assets/images/logo-white.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://futurenxt.online/#organization",
+          "name": "FutureNxt",
+          "url": "https://futurenxt.online/",
+          "logo": "https://futurenxt.online/assets/images/logo-white.jpg",
+          "email": "india.futurenxt@gmail.com",
+          "telephone": "+91-9801506511",
+          "sameAs": [
+            "https://neetacademy.net/",
+            "https://infintylearning.net/",
+            "https://technxtai.com/",
+            "https://carenxtai.com/",
+            "https://prithviwasi.org/"
+          ]
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://futurenxt.online/#hq",
+          "name": "FutureNxt Principal HQ",
+          "url": "https://futurenxt.online/",
+          "telephone": "+91-9801506511",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "505, 5th Floor, Mahabir Tower, Main Road",
+            "addressLocality": "Ranchi",
+            "addressRegion": "Jharkhand",
+            "postalCode": "834001",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://futurenxt.online/#website",
+          "url": "https://futurenxt.online/",
+          "name": "FutureNxt",
+          "publisher": { "@id": "https://futurenxt.online/#organization" }
+        }
+      ]
+    }
+    </script>
+    <script>
+      if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+        navigator.modelContext.registerTool({
+          name: 'get_futurenxt_overview',
+          description: 'Returns FutureNxt corporate overview, Principal HQ address, and key page URLs.',
+          inputSchema: { type: 'object', properties: {} },
+          execute: async () => ({
+            name: 'FutureNxt',
+            hq: '505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand 834001',
+            phone: '+91 9801506511',
+            email: 'india.futurenxt@gmail.com',
+            pages: {
+              home: 'https://futurenxt.online/',
+              about: 'https://futurenxt.online/about',
+              ventures: 'https://futurenxt.online/ventures',
+              affiliate_partner: 'https://futurenxt.online/affiliate-partner',
+              contact: 'https://futurenxt.online/contact',
+              terms: 'https://futurenxt.online/terms'
+            }
+          })
+        });
+      }
+    </script>
     
     <!-- Google Fonts: Plus Jakarta Sans (body) & Montserrat / Playfair Display (luxury accents) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,0 +1,15 @@
+{
+  "name": "FutureNxt",
+  "version": "1.0.0",
+  "description": "FutureNxt Phygital Ecosystem & Affiliate Partnership Platform",
+  "endpoint": "https://futurenxt.online/",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "llmsTxt": "https://futurenxt.online/llms.txt",
+      "sitemap": "https://futurenxt.online/sitemap.xml"
+    }
+  }
+}
