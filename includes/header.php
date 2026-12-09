@@ -87,25 +87,32 @@ if (!isset($current_page)) {
       (function() {
         function registerWebMcpTools() {
           if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
-            navigator.modelContext.registerTool({
-              name: 'get_futurenxt_overview',
-              description: 'Returns FutureNxt corporate overview, Principal HQ address, and key page URLs.',
-              inputSchema: { type: 'object', properties: {} },
-              execute: async () => ({
-                name: 'FutureNxt',
-                hq: '505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand 834001',
-                phone: '+91 9801506511',
-                email: 'india.futurenxt@gmail.com',
-                pages: {
-                  home: 'https://futurenxt.online/',
-                  about: 'https://futurenxt.online/about',
-                  ventures: 'https://futurenxt.online/ventures',
-                  affiliate_partner: 'https://futurenxt.online/affiliate-partner',
-                  contact: 'https://futurenxt.online/contact',
-                  terms: 'https://futurenxt.online/terms'
-                }
-              })
-            });
+            try {
+              navigator.modelContext.registerTool({
+                name: 'get_futurenxt_overview',
+                description: 'Returns FutureNxt corporate overview, Principal HQ address, and key page URLs.',
+                inputSchema: { type: 'object', properties: {} },
+                execute: async () => ({
+                  content: [{
+                    type: 'text',
+                    text: JSON.stringify({
+                      name: 'FutureNxt',
+                      hq: '505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand 834001',
+                      phone: '+91 9801506511',
+                      email: 'india.futurenxt@gmail.com',
+                      pages: {
+                        home: 'https://futurenxt.online/',
+                        about: 'https://futurenxt.online/about',
+                        ventures: 'https://futurenxt.online/ventures',
+                        affiliate_partner: 'https://futurenxt.online/affiliate-partner',
+                        contact: 'https://futurenxt.online/contact',
+                        terms: 'https://futurenxt.online/terms'
+                      }
+                    })
+                  }]
+                })
+              });
+            } catch (e) {}
           }
         }
         if (document.readyState === 'loading') {
