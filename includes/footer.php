@@ -102,7 +102,7 @@
                     <ul class="space-y-3 text-sm text-ivory/75">
                         <li class="flex items-start space-x-3">
                             <i class="fa-solid fa-location-dot text-champagne mt-1 text-sm"></i>
-                            <span>506, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand – 834001</span>
+                            <span>505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand – 834001</span>
                         </li>
                         <li class="flex items-center space-x-3">
                             <i class="fa-solid fa-phone text-champagne text-sm"></i>

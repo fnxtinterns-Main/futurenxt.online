@@ -51,7 +51,7 @@ include 'includes/header.php';
                             <div>
                                 <span class="text-xs uppercase tracking-wider text-champagne font-semibold block">Address</span>
                                 <p class="text-ivory/85 leading-relaxed pt-1">
-                                    506, 5th Floor, Mahabir Tower,<br>
+                                    505, 5th Floor, Mahabir Tower,<br>
                                     Main Road, Ranchi, Jharkhand – 834001, India
                                 </p>
                             </div>

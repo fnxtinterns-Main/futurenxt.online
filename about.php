@@ -166,7 +166,7 @@ include 'includes/header.php';
                     <i class="fa-solid fa-chevron-down text-champagne text-xs transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden px-6 pb-6 text-charcoal text-sm leading-relaxed">
-                    Our corporate headquarters are located at 506, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand. You can also explore our nationwide presence map which documents active district and coordinator touchpoints across Bihar, Maharashtra, Odisha, Jharkhand, Delhi, Chandigarh, Telangana, and Uttarakhand.
+                    Our corporate headquarters are located at 505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand. You can also explore our nationwide presence map which documents active district and coordinator touchpoints across Bihar, Maharashtra, Odisha, Jharkhand, Delhi, Chandigarh, Telangana, and Uttarakhand.
                 </div>
             </div>
 
