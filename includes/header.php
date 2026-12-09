@@ -42,6 +42,14 @@ if (!isset($current_page)) {
           "logo": "https://futurenxt.online/assets/images/logo-white.jpg",
           "email": "india.futurenxt@gmail.com",
           "telephone": "+91-9801506511",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "505, 5th Floor, Mahabir Tower, Main Road",
+            "addressLocality": "Ranchi",
+            "addressRegion": "Jharkhand",
+            "postalCode": "834001",
+            "addressCountry": "IN"
+          },
           "sameAs": [
             "https://neetacademy.net/",
             "https://infintylearning.net/",
@@ -76,27 +84,36 @@ if (!isset($current_page)) {
     }
     </script>
     <script>
-      if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
-        navigator.modelContext.registerTool({
-          name: 'get_futurenxt_overview',
-          description: 'Returns FutureNxt corporate overview, Principal HQ address, and key page URLs.',
-          inputSchema: { type: 'object', properties: {} },
-          execute: async () => ({
-            name: 'FutureNxt',
-            hq: '505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand 834001',
-            phone: '+91 9801506511',
-            email: 'india.futurenxt@gmail.com',
-            pages: {
-              home: 'https://futurenxt.online/',
-              about: 'https://futurenxt.online/about',
-              ventures: 'https://futurenxt.online/ventures',
-              affiliate_partner: 'https://futurenxt.online/affiliate-partner',
-              contact: 'https://futurenxt.online/contact',
-              terms: 'https://futurenxt.online/terms'
-            }
-          })
-        });
-      }
+      (function() {
+        function registerWebMcpTools() {
+          if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+            navigator.modelContext.registerTool({
+              name: 'get_futurenxt_overview',
+              description: 'Returns FutureNxt corporate overview, Principal HQ address, and key page URLs.',
+              inputSchema: { type: 'object', properties: {} },
+              execute: async () => ({
+                name: 'FutureNxt',
+                hq: '505, 5th Floor, Mahabir Tower, Main Road, Ranchi, Jharkhand 834001',
+                phone: '+91 9801506511',
+                email: 'india.futurenxt@gmail.com',
+                pages: {
+                  home: 'https://futurenxt.online/',
+                  about: 'https://futurenxt.online/about',
+                  ventures: 'https://futurenxt.online/ventures',
+                  affiliate_partner: 'https://futurenxt.online/affiliate-partner',
+                  contact: 'https://futurenxt.online/contact',
+                  terms: 'https://futurenxt.online/terms'
+                }
+              })
+            });
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', registerWebMcpTools);
+        } else {
+          registerWebMcpTools();
+        }
+      })();
     </script>
     
     <!-- Google Fonts: Plus Jakarta Sans (body) & Montserrat / Playfair Display (luxury accents) -->
@@ -245,6 +262,9 @@ if (!isset($current_page)) {
                     </a>
                     <a href="affiliates" class="px-3.5 py-2 text-sm font-medium tracking-wide transition-colors <?php echo ($current_page == 'affiliates') ? 'text-champagne border-b-2 border-champagne' : 'text-ivory/80 hover:text-champagne'; ?>">
                         Affiliate
+                    </a>
+                    <a href="affiliate-partner" class="px-3.5 py-2 text-sm font-medium tracking-wide transition-colors <?php echo ($current_page == 'affiliate-partner') ? 'text-champagne border-b-2 border-champagne' : 'text-ivory/80 hover:text-champagne'; ?>">
+                        Affiliate Partner
                     </a>
                     <a href="map" class="px-3.5 py-2 text-sm font-medium tracking-wide transition-colors <?php echo ($current_page == 'map') ? 'text-champagne border-b-2 border-champagne' : 'text-ivory/80 hover:text-champagne'; ?>">
                         Presence Map
