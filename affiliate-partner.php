@@ -1,6 +1,6 @@
 <?php
 $page_title = "FutureNxt | Become a FutureNXT Affiliate Partner";
-$current_page = "affiliates";
+$current_page = "affiliate-partner";
 include 'includes/header.php';
 ?>
 
