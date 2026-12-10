@@ -569,222 +569,59 @@ include 'includes/header.php';
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             
-            <!-- Partner 1: NEET Academy -->
-            <a href="https://neetacademy.net/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+            <?php
+            $partners = [
+                ['name' => 'QuizWiz',           'sub' => 'Knowledge Acceleration & IQ Quizzing',     'img' => 'partner-quizwiz.jpg',      'url' => 'https://www.quizwiz.co.in/',    'domain' => 'quizwiz.co.in'],
+                ['name' => 'Infinity Learning', 'sub' => 'School Management & Achievement Tracking', 'img' => 'partner-infinity.png',     'url' => 'https://infintylearning.net/',  'domain' => 'infintylearning.net'],
+                ['name' => 'NEET Academy',      'sub' => 'Medical Entrance Coaching & Excellence',   'img' => 'partner-neetacademy.jpg',  'url' => 'https://neetacademy.net/',      'domain' => 'neetacademy.net'],
+                ['name' => 'Skitre AI',         'sub' => 'AI-Powered Soft Skills & Intelligence',    'img' => 'partner-skitre.jpg',       'url' => 'https://skitre.ai/',            'domain' => 'skitre.ai'],
+                ['name' => 'Angrezi English',   'sub' => 'Spoken English Fluency & Communication',   'img' => 'partner-angrezi.jpg',      'url' => 'https://angrezienglish.com/',   'domain' => 'angrezienglish.com'],
+                ['name' => 'mPowerin',          'sub' => 'Youth & Women Grassroots Empowerment',     'img' => 'partner-mpowerin.jpg',     'url' => 'https://mpowerin.com/',         'domain' => 'mpowerin.com'],
+                ['name' => 'NxtIAS',            'sub' => 'Civil Services Coaching & Mentorship',     'img' => 'partner-nxtias.jpg',       'url' => 'https://www.nxtias.com/',       'domain' => 'nxtias.com', 'dark' => true],
+                ['name' => 'WizKidz',           'sub' => 'Early Childhood Learning & Creativity',    'img' => 'partner-wizkidz.jpg',      'url' => '',                              'tag' => 'Foundation Network'],
+                ['name' => 'Fit India 4U',      'sub' => 'Preventive Healthcare & Genomic Wellness', 'img' => 'partner-fitindia.jpg',     'url' => 'https://fitindia4u.com/',       'domain' => 'fitindia4u.com'],
+                ['name' => 'CareNxt AI',        'sub' => 'Emergency Telemetry & Digital Health',     'img' => 'partner-carenxt.jpg',      'url' => 'https://carenxtai.com/',        'domain' => 'carenxtai.com'],
+                ['name' => 'MyMBMart',          'sub' => 'My Mega Bachat Mart & Retail',             'img' => 'partner-mymbmart.jpg',     'url' => 'https://mymbmart.com/',         'domain' => 'mymbmart.com'],
+                ['name' => 'TechNxt AI',        'sub' => 'Enterprise AI & Cloud Workflows',          'img' => 'partner-technxt.jpg',      'url' => 'https://technxtai.com/',        'domain' => 'technxtai.com', 'dark' => true],
+                ['name' => 'Prithviwasi',       'sub' => 'Seva & Sudhar Social Organization',        'img' => 'partner-prithviwasi.jpg',  'url' => 'https://prithviwasi.org/',      'domain' => 'prithviwasi.org'],
+                ['name' => 'KnowPolitics',      'sub' => 'Educating Everyone About Indian Democracy','img' => 'partner-knowpolitics.jpg', 'url' => 'https://www.knowpolitics.co.in/','domain' => 'knowpolitics.co.in'],
+                ['name' => 'Qanooni Salah',     'sub' => 'Citizen Legal Literacy & Advisory',        'img' => 'partner-qanoonisalah.jpg', 'url' => 'https://qanoonisalah.in/',      'domain' => 'qanoonisalah.in'],
+                ['name' => 'Aqualine Bhungru',  'sub' => 'Water Harvesting & Climate Resilience',    'img' => 'partner-bhungru.jpg',      'url' => '',                              'tag' => 'Sustainability Action'],
+            ];
+            foreach ($partners as $p):
+                $boxBg = !empty($p['dark']) ? 'bg-rich-black border-champagne/30 group-hover:border-champagne p-1.5 overflow-hidden' : 'bg-white border-champagne/20 group-hover:border-champagne/50 p-2';
+                if (!empty($p['url'])): ?>
+            <a href="<?php echo htmlspecialchars($p['url']); ?>" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
                 <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-neetacademy.jpg" alt="NEET Academy" class="max-h-20 max-w-full object-contain">
+                    <div class="h-24 w-full flex items-center justify-center mb-4 <?php echo $boxBg; ?> rounded-sm border transition-colors">
+                        <img src="assets/images/<?php echo htmlspecialchars($p['img']); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>" class="max-h-20 max-w-full object-contain rounded-sm">
                     </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">NEET Academy</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Medical Entrance Coaching &amp; Excellence</span>
+                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors"><?php echo htmlspecialchars($p['name']); ?></h4>
+                    <span class="text-xs text-charcoal-muted mt-0.5"><?php echo htmlspecialchars($p['sub']); ?></span>
                 </div>
                 <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">neetacademy.net</span>
+                    <span class="text-charcoal-muted font-mono text-[11px]"><?php echo htmlspecialchars($p['domain']); ?></span>
                     <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                         Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </span>
                 </div>
             </a>
-
-            <!-- Partner 2: Infinity Learning -->
-            <a href="https://infintylearning.net/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-infinity.png" alt="Infinity Learning" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Infinity Learning</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">School Management &amp; Achievement Tracking</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">infintylearning.net</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 3: Fit India 4U -->
-            <a href="https://fitindia4u.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-fitindia.jpg" alt="Fit India 4U" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Fit India 4U</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Preventive Healthcare &amp; Genomic Wellness</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">fitindia4u.com</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 4: TechNxt AI -->
-            <a href="https://technxtai.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-rich-black rounded-sm p-1.5 border border-champagne/30 group-hover:border-champagne transition-colors overflow-hidden">
-                        <img src="assets/images/partner-technxt.jpg" alt="TechNxt AI" class="max-h-20 max-w-full object-contain rounded-sm">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">TechNxt AI</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Enterprise AI &amp; Cloud Workflows</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">technxtai.com</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 5: CareNxt AI -->
-            <a href="https://carenxtai.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-carenxt.jpg" alt="CareNxt AI" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">CareNxt AI</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Emergency Telemetry &amp; Digital Health</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">carenxtai.com</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 6: QuizWiz -->
-            <a href="https://www.quizwiz.co.in/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-quizwiz.jpg" alt="QuizWiz" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">QuizWiz</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Knowledge Acceleration &amp; IQ Quizzing</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">quizwiz.co.in</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 7: Angrezi English -->
-            <a href="https://angrezienglish.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-angrezi.jpg" alt="Angrezi English" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Angrezi English</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Spoken English Fluency &amp; Communication</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">angrezienglish.com</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 8: Prithviwasi -->
-            <a href="https://prithviwasi.org/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-prithviwasi.jpg" alt="Prithviwasi" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Prithviwasi</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Seva &amp; Sudhar Social Organization</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">prithviwasi.org</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 9: Qanooni Salah -->
-            <a href="https://qanoonisalah.in/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-qanoonisalah.jpg" alt="Qanooni Salah" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Qanooni Salah</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Citizen Legal Literacy &amp; Advisory</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">qanoonisalah.in</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 10: Skitre AI -->
-            <a href="https://skitre.ai/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-skitre.jpg" alt="Skitre AI" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">Skitre AI</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">AI-Powered Soft Skills &amp; Intelligence</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">skitre.ai</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 11: mPowerin -->
-            <a href="https://mpowerin.com/" target="_blank" rel="noopener noreferrer" class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium hover:border-champagne hover:shadow-gold-sm transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-mpowerin.jpg" alt="mPowerin" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black group-hover:text-champagne-600 transition-colors">mPowerin</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Youth &amp; Women Grassroots Empowerment</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted font-mono text-[11px]">mpowerin.com</span>
-                    <span class="text-champagne font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Visit <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-
-            <!-- Partner 12: WizKidz (Information Partner Card - No Link) -->
+                <?php else: ?>
             <div class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium flex flex-col justify-between group">
                 <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-wizkidz.jpg" alt="WizKidz" class="max-h-20 max-w-full object-contain">
+                    <div class="h-24 w-full flex items-center justify-center mb-4 <?php echo $boxBg; ?> rounded-sm border transition-colors">
+                        <img src="assets/images/<?php echo htmlspecialchars($p['img']); ?>" alt="<?php echo htmlspecialchars($p['name']); ?>" class="max-h-20 max-w-full object-contain">
                     </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black">WizKidz</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Early Childhood Learning &amp; Creativity</span>
+                    <h4 class="font-heading font-bold text-base text-rich-black"><?php echo htmlspecialchars($p['name']); ?></h4>
+                    <span class="text-xs text-charcoal-muted mt-0.5"><?php echo htmlspecialchars($p['sub']); ?></span>
                 </div>
                 <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted text-[11px] font-medium">Foundation Network</span>
+                    <span class="text-charcoal-muted text-[11px] font-medium"><?php echo htmlspecialchars($p['tag']); ?></span>
                     <span class="text-champagne font-semibold text-[11px]">Partner Initiative</span>
                 </div>
             </div>
-
-            <!-- Partner 13: Aqualine Bhungru (Ecological Initiative - No Link) -->
-            <div class="bg-white border border-champagne/30 p-6 rounded-sm shadow-premium flex flex-col justify-between group">
-                <div class="flex flex-col items-center text-center">
-                    <div class="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-sm p-2 border border-champagne/20 group-hover:border-champagne/50 transition-colors">
-                        <img src="assets/images/partner-bhungru.jpg" alt="Aqualine Bhungru" class="max-h-20 max-w-full object-contain">
-                    </div>
-                    <h4 class="font-heading font-bold text-base text-rich-black">Aqualine Bhungru</h4>
-                    <span class="text-xs text-charcoal-muted mt-0.5">Water Harvesting &amp; Climate Resilience</span>
-                </div>
-                <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between text-xs">
-                    <span class="text-charcoal-muted text-[11px] font-medium">Sustainability Action</span>
-                    <span class="text-champagne font-semibold text-[11px]">Partner Initiative</span>
-                </div>
-            </div>
+                <?php endif;
+            endforeach; ?>
 
         </div>
 
