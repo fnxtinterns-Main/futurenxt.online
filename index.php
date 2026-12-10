@@ -574,6 +574,7 @@ include 'includes/header.php';
                 ['name' => 'QuizWiz',           'sub' => 'Knowledge Acceleration & IQ Quizzing',     'img' => 'partner-quizwiz.jpg',      'url' => 'https://www.quizwiz.co.in/',    'domain' => 'quizwiz.co.in'],
                 ['name' => 'Infinity Learning', 'sub' => 'School Management & Achievement Tracking', 'img' => 'partner-infinity.png',     'url' => 'https://infintylearning.net/',  'domain' => 'infintylearning.net'],
                 ['name' => 'NEET Academy',      'sub' => 'Medical Entrance Coaching & Excellence',   'img' => 'partner-neetacademy.jpg',  'url' => 'https://neetacademy.net/',      'domain' => 'neetacademy.net'],
+                ['name' => 'FutureNxt AIverse', 'sub' => "India's First AI-Native Campus",         'img' => 'partner-aiverse.png',      'url' => 'https://futurenxtai.org/',      'domain' => 'futurenxtai.org', 'dark' => true],
                 ['name' => 'Skitre AI',         'sub' => 'AI-Powered Soft Skills & Intelligence',    'img' => 'partner-skitre.jpg',       'url' => 'https://skitre.ai/',            'domain' => 'skitre.ai'],
                 ['name' => 'Angrezi English',   'sub' => 'Spoken English Fluency & Communication',   'img' => 'partner-angrezi.jpg',      'url' => 'https://angrezienglish.com/',   'domain' => 'angrezienglish.com'],
                 ['name' => 'mPowerin',          'sub' => 'Youth & Women Grassroots Empowerment',     'img' => 'partner-mpowerin.jpg',     'url' => 'https://mpowerin.com/',         'domain' => 'mpowerin.com'],
